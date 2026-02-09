@@ -1,11 +1,13 @@
 const express = require("express");
 const app = express();
 const port = 3000;
-const postList = require("./data/posts");
+const postRoutes = require("./routes/routesPosts");
 
 app.get("/", (req, res) => {
-  res.send(postList);
+  res.send("<h1>home</h1>");
 });
+
+app.use("/posts", postRoutes);
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
