@@ -7,12 +7,10 @@ router.get("/", function (req, res) {
 // show con id
 router.get("/:id", function (req, res) {
   const id = parseInt(req.params.id);
-
   const post = listPosts.find((post) => post.id === id);
   if (!post) {
     res.status(404).json({ error: "Post non trovato" });
   }
-
   res.json(post);
 });
 
@@ -22,14 +20,32 @@ router.post("/", function (req, res) {
 });
 // update
 router.put("/:id", function (req, res) {
-  res.send("Modifica integrale post" + req.params.id);
+  const id = parseInt(req.params.id);
+  const post = listPosts.find((post) => post.id === id);
+  if (!post) {
+    res.status(404).json({ error: "Post non trovato" });
+  }
+
+  res.send(`Modifica post integrale ${id}`);
 });
 // modify
 router.patch("/:id", function (req, res) {
-  res.send("Modifica parziale post" + req.params.id);
+  const id = parseInt(req.params.id);
+  const post = listPosts.find((post) => post.id === id);
+  if (!post) {
+    res.status(404).json({ error: "Post non trovato" });
+  }
+
+  res.send(`Modifica post parziale ${id}`);
 });
 // destroy
 router.delete("/:id", function (req, res) {
-  res.send("Eliminazione post" + req.params.id);
+  const id = parseInt(req.params.id);
+  const post = listPosts.find((post) => post.id === id);
+  if (!post) {
+    res.status(404).json({ error: "Post non trovato" });
+  }
+
+  res.send(`Eliminazione post ${id}`);
 });
 module.exports = router;
